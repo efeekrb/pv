@@ -25,7 +25,8 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "build:web": "rm -rf ../docs && expo export --platform web --output-dir ../docs && node scripts/pwa.js"
   },
   "private": true
 }

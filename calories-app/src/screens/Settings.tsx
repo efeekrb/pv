@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Card, Field, GradButton, T } from '../components/ui';
+import { Card, confirmAction, Field, GradButton, T } from '../components/ui';
 import { ACTIVITY } from '../nutrition';
 import { useStore } from '../store';
 import { C } from '../theme';
@@ -54,7 +54,7 @@ export default function Settings() {
       <Card style={{ marginTop: 14 }}>
         <Text style={T.h2}>Données</Text>
         <Text style={T.sub}>{entries.length} aliments enregistrés · stockés uniquement sur ton téléphone</Text>
-        <Row label="Tout effacer" danger onPress={() => Alert.alert('Tout effacer ?', 'Ton profil et tout ton historique seront supprimés.', [{ text: 'Annuler', style: 'cancel' }, { text: 'Effacer', style: 'destructive', onPress: reset }])} />
+        <Row label="Tout effacer" danger onPress={() => confirmAction('Tout effacer ?', 'Ton profil et tout ton historique seront supprimés.', 'Effacer', reset)} />
       </Card>
 
       <Text style={[T.sub, { textAlign: 'center', marginTop: 20, color: C.dim }]}>Données nutritionnelles : Open Food Facts (ODbL)</Text>

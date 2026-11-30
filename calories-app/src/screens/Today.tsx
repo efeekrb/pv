@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Bar, Card, Ring, T, tap } from '../components/ui';
+import { Bar, Card, confirmAction, Ring, T, tap } from '../components/ui';
 import { dayKey, prettyDay, scale, shiftDay, sum } from '../nutrition';
 import { useStore } from '../store';
 import { C, R } from '../theme';
@@ -77,7 +77,7 @@ export default function Today({ date, setDate, onAdd, onEdit }: {
                 <Pressable
                   key={e.id}
                   onPress={() => onEdit(e)}
-                  onLongPress={() => Alert.alert('Supprimer ?', e.food.name, [{ text: 'Annuler', style: 'cancel' }, { text: 'Supprimer', style: 'destructive', onPress: () => removeEntry(e.id) }])}
+                  onLongPress={() => confirmAction('Supprimer ?', e.food.name, 'Supprimer', () => removeEntry(e.id))}
                   style={st.item}
                 >
                   <View style={{ flex: 1 }}>

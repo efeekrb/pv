@@ -102,8 +102,18 @@ const s = StyleSheet.create({
   chipText: { color: C.sub, fontWeight: '600', fontSize: 14 },
   label: { color: C.sub, fontSize: 13, fontWeight: '600', marginBottom: 6, marginLeft: 4 },
   field: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderRadius: R.md, borderWidth: 1, borderColor: C.border, paddingHorizontal: 16 },
-  input: { flex: 1, color: C.text, fontSize: 17, height: 52 },
+  input: { flex: 1, color: C.text, fontSize: 17, height: 52, outlineStyle: 'none' } as any,
   suffix: { color: C.sub, fontSize: 15, marginLeft: 8 },
   barTrack: { height: 8, borderRadius: 4, backgroundColor: C.border, overflow: 'hidden' },
   barFill: { height: '100%', borderRadius: 4 },
 });
+
+/** Alert.alert ne fait rien sur le web → on utilise window.confirm là-bas */
+export function confirmAction(title: string, msg: string, okLabel: string, onOk: () => void) {
+  const { Alert, Platform } = require('react-native');
+  if (Platform.OS === 'web') {
+    if ((globalThis as any).confirm?.(`${title}\n${msg}`)) onOk();
+    return;
+  }
+  Alert.alert(title, msg, [{ text: 'Annuler', style: 'cancel' }, { text: okLabel, style: 'destructive', onPress: onOk }]);
+}

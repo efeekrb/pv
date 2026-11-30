@@ -1,8 +1,10 @@
+import { Platform } from 'react-native';
 import { Food } from './types';
 
 // Open Food Facts — base de données libre et gratuite
 const FIELDS = 'code,product_name,product_name_fr,brands,nutriments,image_front_small_url';
-const HEADERS = { 'User-Agent': 'CaloApp/1.0 (personal)' };
+// Sur le web, pas d'en-tête perso : ça évite une requête CORS préalable que l'API refuse parfois
+const HEADERS: Record<string, string> = Platform.OS === 'web' ? {} : { 'User-Agent': 'CaloApp/1.0 (personal)' };
 
 function toFood(p: any): Food | null {
   const n = p?.nutriments ?? {};
@@ -22,20 +24,31 @@ function toFood(p: any): Food | null {
   };
 }
 
-export async function searchFoods(q: string, signal?: AbortSignal): Promise<Food[]> {
-  const url = `https://fr.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=25&sort_by=unique_scans_n&fields=${FIELDS}`;
-  const res = await fetch(url, { headers: HEADERS, signal });
-  if (!res.ok) throw new Error('Recherche impossible');
-  const json = await res.json();
-  return (json.products ?? []).map(toFood).filter(Boolean) as Food[];
-}
-
-export async function getByBarcode(code: string): Promise<Food | null> {
-  const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=${FIELDS}`, { headers: HEADERS });
+async function fetchProduct(code: string, signal?: AbortSignal): Promise<Food | null> {
+  const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=${FIELDS}`, { headers: HEADERS, signal });
   if (!res.ok) return null;
   const json = await res.json();
   if (json.status !== 1) return null;
   return toFood({ ...json.product, code });
+}
+
+/**
+ * Recherche via le moteur "search-a-licious" d'Open Food Facts (rapide, pas de limite stricte),
+ * puis on récupère les valeurs nutritionnelles de chaque produit trouvé.
+ */
+export async function searchFoods(q: string, signal?: AbortSignal): Promise<Food[]> {
+  const url = `https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&langs=fr&page_size=12&fields=code,product_name,product_name_fr`;
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new Error('Recherche impossible');
+  const json = await res.json();
+  const codes: string[] = (json.hits ?? []).map((h: any) => h.code).filter(Boolean);
+  const results = await Promise.allSettled(codes.map((c) => fetchProduct(c, signal)));
+  if (signal?.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
+  return results.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : []));
+}
+
+export async function getByBarcode(code: string): Promise<Food | null> {
+  return fetchProduct(code);
 }
 
 /** Aliments de base, dispo hors-ligne */

@@ -11,7 +11,15 @@ Une appli native (React Native + Expo) pour suivre tes calories, tes macros, ton
 - **Eau** 💧, **poids** avec une courbe, **série de jours** 🔥, graphique de la semaine
 - Objectifs modifiables à la main
 
-## L'avoir sur ton iPhone (gratuit)
+## L'avoir sur ton iPhone sans ordi (gratuit) ⭐
+La version web installable est dans le dossier `docs/`, à la racine du dépôt.
+1. Une seule fois, active GitHub Pages : sur github.com/efeekrb/pv, va dans **Settings → Pages**. Choisis **Source : Deploy from a branch**, puis **Branch : `claude/blissful-tesla-5w69s0`** et le dossier **`/docs`**, et clique sur **Save**.
+2. Une à deux minutes plus tard, ouvre **https://efeekrb.github.io/pv/** dans **Safari** sur l'iPhone.
+3. Touche le bouton **Partager**, puis **Sur l'écran d'accueil**. L'icône Calo apparaît et l'appli s'ouvre en plein écran.
+
+Pour reconstruire la version web après une modif du code : `npm run build:web`.
+
+## Version native (avec un ordi)
 
 ### Option A : Expo Go (le plus simple, rien à payer)
 1. Sur l'iPhone, installe **Expo Go** depuis l'App Store.

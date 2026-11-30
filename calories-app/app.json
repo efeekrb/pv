@@ -21,10 +21,23 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/icon.png",
+      "name": "Calo",
+      "shortName": "Calo",
+      "themeColor": "#0B0B12",
+      "backgroundColor": "#0B0B12",
+      "output": "single"
     },
     "plugins": [
-      ["expo-camera", { "cameraPermission": "Calo utilise la caméra pour scanner les codes-barres des aliments." }]
-    ]
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Calo utilise la caméra pour scanner les codes-barres des aliments."
+        }
+      ]
+    ],
+    "experiments": {
+      "baseUrl": "/pv"
+    }
   }
 }
